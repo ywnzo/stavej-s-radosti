@@ -249,7 +249,7 @@
 
 @media (max-width: 860px) {
   .scope-track {
-    --scope-card-width: min(81%, 37rem);
+    --scope-card-width: min(94%, 37rem);
     display: flex;
     gap: 0;
     overflow-x: auto;
