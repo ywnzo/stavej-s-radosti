@@ -53,8 +53,7 @@
   .build-stages.scroll-ready > li:nth-child(3)::before { animation-delay: 330ms; }
 
   .build-portfolio-track.scroll-ready .build-portfolio-photo > img,
-  .build-faq-media.scroll-ready > img,
-  .inquiry-photo.scroll-ready > img {
+  .build-faq-media.scroll-ready > img {
     animation: vyhled-photo-settle 1550ms var(--vyhled-entry-ease) backwards var(--vyhled-entry-state);
   }
 

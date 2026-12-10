@@ -357,7 +357,14 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   .site nav { inline-size: 100%; justify-content: space-between; gap: .12rem .45rem; }
   .site nav a { font-size: .9rem; }
   .site .nav-action .arrow { display: none; }
-  .vyhled .site { position: relative; inset-block-start: auto; inline-size: calc(100% - 1rem); }
+  .vyhled .site {
+    position: relative;
+    inset-block-start: auto;
+    inline-size: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .vyhled .site-inner { inline-size: calc(100% - var(--gutter) * 2); }
   .vyhled .nav-action { padding-inline: .55rem; }
   .vyhled .site-menu-ready .site-menu-toggle {
     display: inline-flex;
@@ -381,7 +388,7 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   .vyhled .site-menu-ready nav {
     position: absolute;
     inset-block-start: calc(100% + .5rem);
-    inset-inline-end: 0;
+    inset-inline-end: .5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: .15rem;

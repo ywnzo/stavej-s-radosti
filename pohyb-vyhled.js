@@ -2,7 +2,7 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const heroPhotos = document.querySelector('.view-photos');
   const regions = document.querySelectorAll(
-    '.scope-track, .build-process-photo, .build-stages, .build-portfolio-track, .build-faq-media, .inquiry-photo',
+    '.scope-track, .build-process-photo, .build-stages, .build-portfolio-track, .build-faq-media',
   );
   let observer;
 
