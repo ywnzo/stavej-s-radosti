@@ -52,6 +52,7 @@
   display: grid;
   align-items: end;
   overflow: clip;
+  inline-size: 100%;
   aspect-ratio: 1.85;
   min-block-size: 12.5rem;
   padding: var(--card-inset);
