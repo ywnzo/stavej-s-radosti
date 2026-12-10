@@ -11,8 +11,8 @@ let target = null;
 let settleTimer;
 
 function snapPosition(card) {
-  const offset = card.offsetLeft - cards[0].offsetLeft;
-  return Math.min(offset, track.scrollWidth - track.clientWidth);
+  const centered = card.offsetLeft + (card.offsetWidth - track.clientWidth) / 2;
+  return Math.max(0, Math.min(centered, track.scrollWidth - track.clientWidth));
 }
 
 function update(index, announce = false) {
@@ -35,8 +35,9 @@ function settle(announce = false) {
 function show(index) {
   if (index < 0 || index >= cards.length) return;
   target = index;
-  track.scrollTo({left: snapPosition(cards[index]), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  if (reducedMotion.matches || Math.abs(track.scrollLeft - snapPosition(cards[index])) < 1) settle(true);
+  const left = snapPosition(cards[index]);
+  track.scrollTo({left, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  if (reducedMotion.matches || Math.abs(track.scrollLeft - left) < 1) settle(true);
 }
 
 previous.addEventListener('click', () => show((target ?? current) - 1));
@@ -56,7 +57,11 @@ new ResizeObserver(() => {
   settle();
 }).observe(track);
 
-for (const card of cards) {
+for (const [index, card] of cards.entries()) {
+  card.addEventListener('toggle', () => {
+    if (card.open && !controls.hidden) show(index);
+  });
+
   card.addEventListener('keydown', event => {
     if (event.key === 'Escape' && card.open) {
       card.open = false;

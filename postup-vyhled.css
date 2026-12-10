@@ -5,7 +5,7 @@
 
 .build-process-layout {
   display: grid;
-  grid-template-areas: "heading" "stages" "photo";
+  grid-template-areas: "heading" "stages";
   grid-template-columns: minmax(0, 1fr);
   gap: var(--heading-gap);
 }
@@ -81,7 +81,7 @@
 .build-stages h3 { margin-block-start: .25rem; color: var(--main); }
 .build-stages p { color: var(--muted); }
 
-.build-process-photo { grid-area: photo; }
+.build-process-photo { display: none; grid-area: photo; }
 
 .build-process-photo img {
   aspect-ratio: 16 / 9;
@@ -96,6 +96,8 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     column-gap: var(--layout-gap);
   }
+
+  .build-process-photo { display: block; }
 
   .build-process-photo img {
     block-size: clamp(20rem, 28vw, 28rem);

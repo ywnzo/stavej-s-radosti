@@ -136,6 +136,10 @@
 .build-portfolio-controls button:hover { background: var(--white); }
 .build-portfolio-controls .scope-prev .arrow { transform: rotate(180deg); }
 
+@media (width < 48rem) {
+  .build-portfolio-track { gap: clamp(1.25rem, 5vw, 1.75rem); }
+}
+
 @media (min-width: 48rem) {
   .build-portfolio-track { --project-card-width: clamp(20rem, 36vw, 58rem); }
 }
