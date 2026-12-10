@@ -91,7 +91,7 @@
   isolation: isolate;
   display: grid;
   align-content: end;
-  min-block-size: clamp(15rem, 33vw, 31rem);
+  min-block-size: var(--photo-card-min-height);
   padding: clamp(1.25rem, 3vw, 2.8rem);
   overflow: clip;
   border-radius: 14px;
