@@ -43,7 +43,7 @@
 .scope-card summary {
   position: relative;
   display: block;
-  min-block-size: clamp(25rem, 37vw, 32rem);
+  min-block-size: var(--photo-card-min-height);
   cursor: pointer;
   list-style: none;
 }
@@ -240,7 +240,6 @@
   }
 
   .scope-card + .scope-card { margin-inline-start: var(--item-gap); }
-  .scope-card summary { min-block-size: clamp(23.5rem, 105vw, 28rem); }
 }
 
 @media (width < 48rem) {

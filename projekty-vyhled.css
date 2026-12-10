@@ -53,8 +53,7 @@
   align-items: end;
   overflow: clip;
   inline-size: 100%;
-  aspect-ratio: 1.85;
-  min-block-size: 12.5rem;
+  min-block-size: var(--photo-card-min-height);
   padding: var(--card-inset);
   border-radius: 12px;
   background: #102947;

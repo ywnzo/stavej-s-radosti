@@ -78,6 +78,10 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   --layout-gap: clamp(1.5rem, 4vw, 4rem);
   --item-gap: clamp(.75rem, 1.5vw, 1.25rem);
   --card-inset: clamp(1rem, 2vw, 1.75rem);
+  --photo-card-min-height: clamp(25rem, 37vw, 32rem);
+}
+@media (max-width: 860px) {
+  .vyhled { --photo-card-min-height: clamp(23.5rem, 105vw, 28rem); }
 }
 .vyhled .skip:not(:focus) { clip-path: inset(50%); }
 .vyhled .site {
