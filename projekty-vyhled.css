@@ -108,7 +108,7 @@
   line-height: 1.3;
 }
 
-.build-portfolio-controls:not([hidden]) {
+.carousel-controls:not([hidden]) {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -121,7 +121,7 @@
   background: var(--mist);
 }
 
-.build-portfolio-controls :is(.scope-step, .scope-marker) {
+.carousel-controls :is(.scope-step, .scope-marker) {
   display: grid;
   place-items: center;
   inline-size: 2.75rem;
@@ -133,9 +133,9 @@
   background: transparent;
 }
 
-.build-portfolio-controls .scope-step,
-.build-portfolio-controls button:hover { background: var(--white); }
-.build-portfolio-controls .scope-prev .arrow { transform: rotate(180deg); }
+.carousel-controls .scope-step,
+.carousel-controls button:hover { background: var(--white); }
+.carousel-controls .scope-prev .arrow { transform: rotate(180deg); }
 
 @media (width < 48rem) {
   .build-portfolio-track { gap: clamp(1.25rem, 5vw, 1.75rem); }

@@ -194,39 +194,7 @@
   .scope-card:not([open]) summary:hover img { transform: none; }
 }
 
-.scope-controls {
-  grid-area: controls;
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-  width: fit-content;
-  margin-block-start: 1rem;
-  padding: .25rem;
-  border-radius: 28px;
-  background: var(--main-soft);
-}
-
-.scope-controls[hidden] { display: none; }
-
-.scope-controls button {
-  display: grid;
-  place-items: center;
-  inline-size: 2.8rem;
-  block-size: 2.8rem;
-  flex: none;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--main);
-  cursor: pointer;
-}
-
-.scope-controls .scope-step { background: #fff; }
-.scope-controls .scope-prev .arrow { transform: rotate(180deg); }
-.scope-controls button[aria-disabled="true"] { color: var(--muted); background: var(--section-tint); }
-.scope-controls button:not([aria-disabled="true"]):hover { background: var(--mist); }
+.scope-controls { grid-area: controls; }
 
 .scope-marker::before {
   content: "";

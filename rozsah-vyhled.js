@@ -2,6 +2,7 @@ const scope = document.querySelector('.scope-showcase');
 const track = scope.querySelector('.scope-track');
 const controls = scope.querySelector('.scope-controls');
 const cards = [...track.querySelectorAll('.scope-card')];
+const markers = [...controls.querySelectorAll('.scope-marker')];
 const previous = controls.querySelector('.scope-prev');
 const next = controls.querySelector('.scope-next');
 const carouselStatus = scope.querySelector('.scope-status');
@@ -16,8 +17,10 @@ function snapPosition(card) {
 }
 
 function update(index, announce = false) {
-  previous.setAttribute('aria-disabled', String(index === 0));
-  next.setAttribute('aria-disabled', String(index === cards.length - 1));
+  markers.forEach((marker, position) => {
+    if (position === index) marker.setAttribute('aria-current', 'true');
+    else marker.removeAttribute('aria-current');
+  });
   if (announce && index !== current) {
     carouselStatus.textContent = cards[index].querySelector('.scope-title').textContent;
   }
@@ -33,15 +36,15 @@ function settle(announce = false) {
 }
 
 function show(index) {
-  if (index < 0 || index >= cards.length) return;
-  target = index;
-  const left = snapPosition(cards[index]);
+  target = (index + cards.length) % cards.length;
+  const left = snapPosition(cards[target]);
   track.scrollTo({left, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   if (reducedMotion.matches || Math.abs(track.scrollLeft - left) < 1) settle(true);
 }
 
 previous.addEventListener('click', () => show((target ?? current) - 1));
 next.addEventListener('click', () => show((target ?? current) + 1));
+markers.forEach((marker, index) => marker.addEventListener('click', () => show(index)));
 
 if ('onscrollend' in track) {
   track.addEventListener('scrollend', () => settle(true));
