@@ -339,7 +339,7 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   .site-menu-icon span { block-size: 2px; border-radius: 1px; background: currentColor; }
   .site-menu-toggle[aria-expanded="true"] { background: var(--main-soft); }
   .site-menu-toggle[aria-expanded="true"] .site-menu-icon span:first-child { translate: 0 6px; rotate: 45deg; }
-  .site-menu-toggle[aria-expanded="true"] .site-menu-icon span:nth-child(2) { visibility: hidden; }
+  .site-menu-toggle[aria-expanded="true"] .site-menu-icon span:nth-child(2) { opacity: 0; scale: .4 1; }
   .site-menu-toggle[aria-expanded="true"] .site-menu-icon span:last-child { translate: 0 -6px; rotate: -45deg; }
   .vyhled .site-menu-ready nav {
     position: absolute;
@@ -398,4 +398,42 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
 @media (max-width: 440px) {
   .fields { grid-template-columns: minmax(0,1fr); }
   .project-detail dl > div { grid-template-columns: minmax(0,1fr); gap: .15rem; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .vyhled .site-menu-ready {
+    --menu-ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  .vyhled .site-menu-toggle {
+    transition: background-color 200ms ease-out;
+  }
+  .vyhled .site-menu-icon span {
+    transition: translate 230ms var(--menu-ease), rotate 230ms var(--menu-ease),
+      opacity 160ms ease-out, scale 200ms var(--menu-ease);
+  }
+  .vyhled .site-menu-ready nav {
+    transform-origin: top right;
+    opacity: 0;
+    translate: 0 -.5rem;
+    scale: .97;
+    pointer-events: none;
+    transition: opacity 160ms ease-in, translate 180ms ease-in, scale 180ms ease-in,
+      display 180ms, overlay 180ms;
+    transition-behavior: allow-discrete;
+  }
+  .vyhled .site-menu-ready nav:is(:popover-open, :not([popover], [hidden])) {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+    pointer-events: auto;
+    transition-duration: 240ms;
+    transition-timing-function: var(--menu-ease);
+  }
+  @starting-style {
+    .vyhled .site-menu-ready nav:is(:popover-open, :not([popover], [hidden])) {
+      opacity: 0;
+      translate: 0 -.5rem;
+      scale: .97;
+    }
+  }
 }
