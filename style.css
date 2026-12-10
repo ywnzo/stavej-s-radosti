@@ -313,6 +313,39 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   .block-mosaic { grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); }
   .block-structure { grid-column: 1 / -1; }
 }
+@media (width < 48rem) {
+  .view-hero { --hero-house-height: clamp(12rem, 56vw, 20rem); }
+
+  .view-hero::before {
+    inset-block-end: calc(var(--hero-house-height) + var(--item-gap) + 4rem);
+  }
+
+  .view-intro,
+  .view-photos { grid-template-columns: minmax(0, 1fr); }
+
+  .view-intro {
+    gap: 1rem;
+    padding-block-end: 1.5rem;
+  }
+
+  .view-intro h1 {
+    font-size: clamp(2.75rem, 1.2rem + 8vw, 4.5rem);
+    line-height: 1.04;
+    overflow-wrap: anywhere;
+  }
+
+  .view-lead p {
+    font-size: clamp(1.125rem, 1rem + .9vw, 1.35rem);
+    line-height: 1.4;
+  }
+
+  .view-lead .text-link,
+  .view-photos .image-link span { font-size: 1.125rem; }
+
+  .view-work img { block-size: clamp(14.5rem, 74vw, 24rem); }
+  .view-house img { block-size: var(--hero-house-height); }
+}
+
 @media (max-width: 700px) {
   html { scroll-padding-block-start: .75rem; }
   .site { position: static; }
@@ -376,12 +409,7 @@ figcaption, .photo-credit { font-size: .8rem; color: var(--muted); }
   .vyhled .site-menu-ready nav a:hover:not(.nav-action) { background: var(--section-tint); }
   .vyhled .site-menu-ready nav .nav-action { margin-block-start: .2rem; }
   .vyhled .site-menu-ready nav .nav-action .arrow { display: inline-block; }
-  .view-intro, .section-title, .process-layout, .ram .process-layout, .project-layout, .vyhled .project-layout, .form-layout, .previews { grid-template-columns: minmax(0,1fr); }
-  .view-intro h1 { font-size: clamp(2.4rem, 1.35rem + 5.4vw, 3.75rem); }
-  .view-photos { grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); }
-  .image-link img { block-size: clamp(11rem, 52vw, 17rem); }
-  .image-link span { font-size: .81rem; padding: .35rem .45rem; min-block-size: 2.65rem; }
-  .image-link .arrow { display: none; }
+  .section-title, .process-layout, .ram .process-layout, .project-layout, .vyhled .project-layout, .form-layout, .previews { grid-template-columns: minmax(0,1fr); }
   .frame-intro, .frame-mosaic, .frame-main, .block-primary { grid-template-columns: minmax(0,1fr); }
   .frame-main img { aspect-ratio: 1.6; block-size: auto; }
   .frame-small { min-block-size: 0; }
