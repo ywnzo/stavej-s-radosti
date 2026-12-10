@@ -1,0 +1,265 @@
+.scope-showcase:has(+ .build-process) {
+  padding-block-end: 0;
+}
+
+.scope-showcase .wrap {
+  display: grid;
+  grid-template-areas: "heading" "cards" "controls";
+}
+
+.scope-heading {
+  grid-area: heading;
+  margin-block-end: var(--heading-gap);
+}
+
+.scope-heading h2 {
+  color: var(--main);
+  font-size: clamp(2.5rem, 1.65rem + 2.8vw, 4.4rem);
+  font-weight: 500;
+  text-wrap: initial;
+}
+
+.scope-heading strong { font-weight: 695; }
+
+.scope-track {
+  grid-area: cards;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--item-gap);
+}
+
+.scope-card {
+  position: relative;
+  min-inline-size: 0;
+  border-radius: 14px;
+  isolation: isolate;
+  overflow: clip;
+  color: #fff;
+  background: var(--ink);
+  scroll-margin-block: .35rem;
+}
+
+.scope-card summary {
+  position: relative;
+  display: block;
+  min-block-size: clamp(25rem, 37vw, 32rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.scope-card summary::-webkit-details-marker { display: none; }
+
+.scope-card summary img,
+.scope-card summary::before {
+  position: absolute;
+  inset: 0;
+}
+
+.scope-card summary img {
+  block-size: 100%;
+  object-position: center;
+}
+
+.scope-card#dum img { object-position: 63% center; }
+.scope-card#rekonstrukce img { object-position: 48% 63%; }
+.scope-card#hruba img { object-position: 56% center; }
+
+.scope-card summary::before {
+  z-index: 1;
+  content: "";
+  background: linear-gradient(180deg, #04152b12 24%, #05172b65 55%, #041023ef 100%);
+}
+
+.scope-plus {
+  position: absolute;
+  inset: var(--card-inset) var(--card-inset) auto auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  inline-size: 3.05rem;
+  block-size: 3.05rem;
+  border-radius: 50%;
+  color: #14365e;
+  background: #fff;
+}
+
+.scope-plus::before,
+.scope-plus::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 1.04rem;
+  block-size: 1.5px;
+  background: currentColor;
+}
+
+.scope-plus::after { transform: rotate(90deg); }
+
+.scope-caption {
+  position: absolute;
+  inset: auto var(--card-inset) var(--card-inset);
+  z-index: 2;
+}
+
+.scope-title {
+  display: block;
+  font-size: clamp(1.6rem, 1.15rem + 1.85vw, 3.1rem);
+  font-weight: 710;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+}
+
+.scope-teaser {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  color: #f4f8ff;
+}
+
+.scope-teaser > span { min-block-size: 0; overflow: clip; }
+.scope-teaser > span::before { content: ""; display: block; block-size: .55rem; }
+
+.scope-card summary:focus-visible {
+  outline: 0;
+}
+
+.scope-card summary:focus-visible .scope-plus {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--main);
+}
+
+.scope-card[open] summary::before { background: var(--ink); }
+
+.scope-card[open] .scope-plus {
+  color: var(--main);
+  background: var(--mist);
+}
+
+.scope-card[open] .scope-plus::after { transform: rotate(0deg); }
+
+.scope-card[open] .scope-caption {
+  inset: calc(var(--card-inset) + .25rem) calc(var(--card-inset) + 3.75rem) auto var(--card-inset);
+}
+
+.scope-card[open] .scope-title {
+  font-size: clamp(1.45rem, 1.18rem + 1.18vw, 2.5rem);
+}
+
+.scope-card-content {
+  position: absolute;
+  inset: calc(var(--card-inset) + 4.7rem) 0 0;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  gap: var(--item-gap);
+  padding: 0 var(--card-inset) var(--card-inset);
+  overflow: auto;
+  color: var(--white);
+}
+
+.scope-card-content h3 { margin-block-end: .23rem; font-size: 1rem; letter-spacing: 0; }
+.scope-card-content p { color: var(--main-soft); }
+.scope-card-content .button { margin-block-start: .2rem; background: var(--white); color: var(--main); }
+.scope-card-content .button:hover { background: var(--mist); }
+.scope-card-content a:focus-visible { outline-color: var(--main-soft); }
+
+.scope-card:not([open]) summary:focus-visible .scope-teaser {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.scope-card:not([open]) summary:focus-visible .scope-plus {
+  color: #fff;
+  background: var(--main);
+}
+
+@media (hover: hover) {
+  .scope-card:not([open]) summary:hover img { transform: scale(1.05); }
+  .scope-card:not([open]) summary:hover .scope-teaser { grid-template-rows: 1fr; opacity: 1; }
+  .scope-card:not([open]) summary:hover .scope-plus { color: var(--white); background: var(--main); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scope-card summary img { transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+  .scope-teaser { transition: grid-template-rows 300ms ease, opacity 240ms ease; }
+  .scope-plus { transition: background-color 200ms ease, color 200ms ease; }
+  .scope-plus::after { transition: transform 220ms ease; }
+  .scope-card[open] .scope-card-content { animation: scope-in 220ms ease-out both; }
+}
+
+@keyframes scope-in { from { opacity: 0; transform: translateY(7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scope-card:not([open]) summary:hover img { transform: none; }
+}
+
+.scope-controls {
+  grid-area: controls;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  width: fit-content;
+  margin-block-start: 1rem;
+  padding: .25rem;
+  border-radius: 28px;
+  background: var(--main-soft);
+}
+
+.scope-controls[hidden] { display: none; }
+
+.scope-controls button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.8rem;
+  block-size: 2.8rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--main);
+  cursor: pointer;
+}
+
+.scope-controls .scope-step { background: #fff; }
+.scope-controls .scope-prev .arrow { transform: rotate(180deg); }
+.scope-controls button[aria-disabled="true"] { color: var(--muted); background: var(--section-tint); }
+.scope-controls button:not([aria-disabled="true"]):hover { background: var(--mist); }
+
+.scope-marker::before {
+  content: "";
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-radius: 50%;
+  background: #627b9a;
+}
+
+.scope-marker[aria-current="true"]::before { inline-size: .88rem; border-radius: .35rem; background: var(--main); }
+
+.scope-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .scope-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(81%, 37rem);
+    padding-block-end: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #7c9bc3 #e7eef9;
+  }
+
+  .scope-card { scroll-snap-align: start; }
+  .scope-card summary { min-block-size: clamp(23.5rem, 105vw, 28rem); }
+}
+

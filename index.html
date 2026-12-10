@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stavěj s radostí – Domy na klíč a rekonstrukce</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rozsah-vyhled.css">
+  <link rel="stylesheet" href="postup-vyhled.css">
+  <link rel="stylesheet" href="dotazy-vyhled.css">
+  <link rel="stylesheet" href="projekty-vyhled.css">
+  <link rel="stylesheet" href="poptavka-vyhled.css">
+  <link rel="stylesheet" href="pohyb-vyhled.css">
+  <script src="navigace-vyhled.js" defer></script>
+  <script src="pohyb-vyhled.js" defer></script>
+  <script src="cisla-vyhled.js" defer></script>
+  <script src="projekty-vyhled.js" defer></script>
+  <script src="rozsah-vyhled.js" defer></script>
+  <script src="poptavka-vyhled.js" defer></script>
+</head>
+<body class="vyhled" id="nahoru">
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header class="site"><div class="wrap site-inner">
+      <a class="brand" href="#nahoru" aria-label="Stavěj s radostí, úvod"><i class="brand-mark" aria-hidden="true"></i><span><strong>stavěj</strong><br>s radostí<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Hlavní navigace">
+        <a href="#sluzby">Služby</a><a href="#projekty">Projekty</a><a href="#dotazy">Dotazy</a>
+        <a href="interni-portal/index.html">Interní portál</a>
+        <a class="nav-action" href="#poptavka">Poptávka<i class="arrow" aria-hidden="true"></i></a>
+      </nav>
+    </div></header>
+  <main>
+    <section class="view-hero">
+      <div class="wrap">
+        <div class="view-intro">
+          <h1 id="obsah" tabindex="-1">Stavíme <strong>domy.</strong><br> Proměňujeme <strong>bydlení.</strong></h1>
+          <div class="view-lead"><p>Domy na klíč, rekonstrukce a hrubé stavby podle vašeho projektu.</p><a class="text-link" href="#sluzby">Prohlédnout služby<i class="arrow" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="view-photos">
+          <a class="image-link view-work" href="#postup"><img src="assets/hruba.webp" width="1600" height="898" alt="Rozestavěná nosná konstrukce rodinného domu" loading="eager">
+            <span>Jak stavba probíhá <i class="arrow" aria-hidden="true"></i></span>
+          </a>
+          <a class="image-link view-house" href="#dotazy"><img src="assets/detail.webp" width="1300" height="867" alt="" loading="eager">
+            <span>Otázky před stavbou <i class="arrow" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services scope-showcase" id="sluzby" aria-labelledby="scope-heading">
+      <div class="wrap">
+        <div class="scope-heading">
+          <h2 id="scope-heading">Rozsah <strong>prací</strong></h2>
+        </div>
+
+        <div class="scope-controls" aria-label="Posun fotografických karet" role="group" hidden>
+          <button type="button" class="scope-step scope-prev" aria-label="Předchozí služba"><i class="arrow" aria-hidden="true"></i></button>
+          <button type="button" class="scope-step scope-next" aria-label="Další služba"><i class="arrow" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="scope-track" role="group" aria-label="Karty stavebních služeb">
+          <details class="scope-card" id="dum" name="scope-card">
+            <summary aria-labelledby="scope-dum">
+              <img src="assets/rozsah-dum.webp" width="1800" height="1201" alt="" loading="lazy">
+              <span class="scope-plus" aria-hidden="true"></span>
+              <span class="scope-caption">
+                <span class="scope-title" id="scope-dum">Domy na klíč</span>
+                <span class="scope-teaser" aria-hidden="true"><span>Od základů a nosné konstrukce po hotové interiéry.</span></span>
+              </span>
+            </summary>
+            <div class="scope-card-content">
+              <div><h3>Typický rozsah</h3><p>Od základů a nosné konstrukce po hotové interiéry.</p></div>
+              <div><h3>Co upřesnit</h3><p>Standard povrchů, přípojky a úpravy pozemku.</p></div>
+              <a class="button" href="#poptavka" data-service="dum">Poptat dům na klíč<i class="arrow" aria-hidden="true"></i></a>
+            </div>
+          </details>
+
+          <details class="scope-card" id="rekonstrukce" name="scope-card">
+            <summary aria-labelledby="scope-rekonstrukce">
+              <img src="assets/remeslo.webp" width="1080" height="1620" alt="" loading="lazy">
+              <span class="scope-plus" aria-hidden="true"></span>
+              <span class="scope-caption">
+                <span class="scope-title" id="scope-rekonstrukce">Rekonstrukce</span>
+                <span class="scope-teaser" aria-hidden="true"><span>Úpravy stávající dispozice, povrchů a rozvodů podle stavu domu.</span></span>
+              </span>
+            </summary>
+            <div class="scope-card-content">
+              <div><h3>Typický rozsah</h3><p>Úpravy stávající dispozice, povrchů a rozvodů podle stavu domu.</p></div>
+              <div><h3>Co upřesnit</h3><p>Co zůstane, kde se během prací bydlí a jak se řeší závady objevené při odkrytí.</p></div>
+              <a class="button" href="#poptavka" data-service="rekonstrukce">Poptat rekonstrukci<i class="arrow" aria-hidden="true"></i></a>
+            </div>
+          </details>
+
+          <details class="scope-card" id="hruba" name="scope-card">
+            <summary aria-labelledby="scope-hruba">
+              <img src="assets/rozsah-konstrukce.webp" width="1300" height="867" alt="" loading="lazy">
+              <span class="scope-plus" aria-hidden="true"></span>
+              <span class="scope-caption">
+                <span class="scope-title" id="scope-hruba">Hrubé stavby</span>
+                <span class="scope-teaser" aria-hidden="true"><span>Zemní práce, základy, nosné zdivo a stropy podle projektu.</span></span>
+              </span>
+            </summary>
+            <div class="scope-card-content">
+              <div><h3>Typický rozsah</h3><p>Zemní práce, základy, nosné zdivo a stropy podle projektu.</p></div>
+              <div><h3>Co upřesnit</h3><p>Zda etapa zahrnuje i krov, krytinu nebo okna a kdo naváže dalšími pracemi.</p></div>
+              <a class="button" href="#poptavka" data-service="hruba">Poptat hrubou stavbu<i class="arrow" aria-hidden="true"></i></a>
+            </div>
+          </details>
+        </div>
+        <p class="scope-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="build-facts" aria-labelledby="build-facts-heading">
+      <div class="wrap">
+        <h2 id="build-facts-heading">Stavby <strong>v číslech</strong></h2>
+      </div>
+      <div class="build-facts-viewport">
+        <div class="build-facts-track">
+          <ul class="build-facts-list" role="list">
+            <li><span>12&#8239;800+</span> m² dokončených staveb</li>
+            <li><span>350+</span> dokončených zakázek</li>
+            <li><span>28</span> let zkušeností</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="build-process" id="postup" aria-labelledby="build-process-heading">
+      <div class="wrap build-process-layout">
+        <h2 id="build-process-heading">Jak stavba <strong>probíhá</strong></h2>
+        <ol class="build-stages" role="list">
+          <li>
+            <span class="build-stage-number" aria-hidden="true">01</span>
+            <h3>Zadání</h3>
+            <p>Projdeme podklady, místo stavby a požadovaný rozsah.</p>
+          </li>
+          <li>
+            <span class="build-stage-number" aria-hidden="true">02</span>
+            <h3>Nabídka</h3>
+            <p>Ujasníme položky, termíny a návaznost dalších profesí.</p>
+          </li>
+          <li>
+            <span class="build-stage-number" aria-hidden="true">03</span>
+            <h3>Realizace</h3>
+            <p>Práce koordinujeme podle etap. Změny řešíme s dopadem do ceny a termínu.</p>
+          </li>
+          <li>
+            <span class="build-stage-number" aria-hidden="true">04</span>
+            <h3>Předání</h3>
+            <p>Společně projdeme hotové práce, podklady a případné nedodělky.</p>
+          </li>
+        </ol>
+        <figure class="build-process-photo">
+          <img src="assets/hruba.webp" width="1600" height="898" alt="Rozestavěná dřevěná konstrukce rodinného domu" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="build-portfolio" id="projekty" aria-labelledby="build-portfolio-heading">
+      <div class="build-portfolio-frame">
+        <div class="wrap">
+          <h2 id="build-portfolio-heading">Projekty <strong>a reference</strong></h2>
+        </div>
+        <ul class="build-portfolio-track" role="list" aria-label="Projekty" tabindex="0">
+          <li>
+            <article class="build-portfolio-card">
+              <div class="build-portfolio-photo">
+                <img src="assets/projekt-dum.webp" width="1200" height="800" alt="Bílý rodinný dům se zahradou" loading="lazy">
+                <div class="build-portfolio-caption">
+                  <span class="build-portfolio-category">Novostavba</span>
+                  <h3 class="build-portfolio-title">Rodinný dům na klíč</h3>
+                  <p>Základy, hrubá stavba a dokončení interiéru.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="build-portfolio-card">
+              <div class="build-portfolio-photo">
+                <img src="assets/projekt-strecha.webp" width="1200" height="800" alt="Štít a sedlová střecha rodinného domu" loading="lazy">
+                <div class="build-portfolio-caption">
+                  <span class="build-portfolio-category">Rekonstrukce</span>
+                  <h3 class="build-portfolio-title">Obnova střechy</h3>
+                  <p>Posouzení krovu, oprava poškozených částí a výměna krytiny.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="build-portfolio-card">
+              <div class="build-portfolio-photo">
+                <img src="assets/projekt-konstrukce.webp" width="1200" height="800" alt="Pracovníci na rozestavěné nosné konstrukci" loading="lazy">
+                <div class="build-portfolio-caption">
+                  <span class="build-portfolio-category">Hrubá stavba</span>
+                  <h3 class="build-portfolio-title">Hrubá stavba domu</h3>
+                  <p>Zemní práce, základy, nosné zdivo a stropy.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <div class="build-portfolio-controls" role="group" aria-label="Posun projektů" hidden>
+        <button class="scope-step scope-prev" type="button" aria-label="Předchozí projekt"><i class="arrow" aria-hidden="true"></i></button>
+        <button class="scope-marker" type="button" data-portfolio-marker="0" aria-label="Zobrazit rodinný dům na klíč"></button>
+        <button class="scope-marker" type="button" data-portfolio-marker="1" aria-label="Zobrazit obnovu střechy" aria-current="true"></button>
+        <button class="scope-marker" type="button" data-portfolio-marker="2" aria-label="Zobrazit hrubou stavbu domu"></button>
+        <button class="scope-step" type="button" aria-label="Další projekt"><i class="arrow" aria-hidden="true"></i></button>
+      </div>
+      <p class="scope-status" role="status"></p>
+    </section>
+
+    <section class="build-faq" id="dotazy" aria-labelledby="build-faq-heading">
+      <div class="wrap build-faq-layout">
+        <div class="build-faq-media">
+          <img src="assets/remeslo.webp" width="1080" height="1620" alt="" loading="lazy">
+          <h2 id="build-faq-heading">Co si ujasnit <strong>před stavbou</strong></h2>
+        </div>
+        <div class="build-questions">
+          <details name="dotazy-vyhled" open>
+            <summary>Můžu se ozvat, i když ještě nemám hotový projekt?</summary>
+            <p>Ano. Napište, kde chcete stavět nebo rekonstruovat, co plánujete a v jaké jste fázi. Podle toho si ujasníme, které podklady budete potřebovat pro další krok.</p>
+          </details>
+          <details name="dotazy-vyhled">
+            <summary>Co potřebujete k nacenění?</summary>
+            <p>Pomůže místo stavby, požadovaný rozsah a představa o termínu. Pokud už máte projekt, výkaz výměr nebo fotky stávajícího stavu, zmiňte to v poptávce.</p>
+          </details>
+          <details name="dotazy-vyhled">
+            <summary>Můžu poptat jen část stavby?</summary>
+            <p>Ano. Můžete poptat třeba hrubou stavbu nebo konkrétní část rekonstrukce. V zadání uveďte, které práce mají navázat a které si zajišťujete sami.</p>
+          </details>
+          <details name="dotazy-vyhled">
+            <summary>Jak se řeší změny během stavby?</summary>
+            <p>U každé změny si nejdřív ujasníme rozsah a dopad do ceny a termínu. Změnu odsouhlasíme před provedením dotčených prací.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry" id="poptavka" tabindex="-1" aria-labelledby="inquiry-heading">
+      <div class="wrap form-layout">
+        <form class="inquiry-main" id="inquiry-form" method="post" aria-labelledby="inquiry-heading">
+          <h2 id="inquiry-heading">Poptávka <strong>stavby</strong></h2>
+          <fieldset disabled>
+            <legend>Zadání a kontakt</legend>
+            <input id="service" name="service" type="hidden" value="">
+            <div class="fields">
+              <div class="field">
+                <label for="email">E-mail <small>(povinný)</small></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="např. jmeno@example.cz" required>
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="place">Místo stavby <small>(povinné)</small></label>
+                <input id="place" name="place" required placeholder="Obec nebo město" maxlength="160">
+                <p class="field-error" id="place-error" hidden></p>
+              </div>
+              <div class="field field-wide">
+                <label for="brief">Co plánujete <small>(povinné)</small></label>
+                <textarea id="brief" name="brief" rows="3" maxlength="2000"
+                  placeholder="Stačí stručný popis. Pokud už víte termín, připište ho." required></textarea>
+                <p class="field-error" id="brief-error" hidden></p>
+              </div>
+            </div>
+            <div class="send-line">
+              <button class="button" type="submit"><span>Vyzkoušet poptávku</span> <i class="arrow" aria-hidden="true"></i></button>
+            </div>
+          </fieldset>
+          <p class="form-status" role="status"></p>
+          <noscript>Pro vyzkoušení formuláře povolte JavaScript.</noscript>
+        </form>
+        <figure class="inquiry-photo">
+          <img src="assets/projekt-dum.webp" width="1200" height="800" loading="lazy" alt="">
+          <blockquote>„V nabídce jsme viděli, které práce na sebe navazují. Při předání jsme společně prošli hotový dům i dokumentaci.“</blockquote>
+          <figcaption>Ukázka recenze · Rodinný dům na klíč</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner">
+      <a class="brand" href="#nahoru" aria-label="Stavěj s radostí, úvod"><i class="brand-mark" aria-hidden="true"></i><span><strong>stavěj</strong><br>s radostí<span class="brand-dot">.</span></span></a>
+      <p>Rodinné domy · Rekonstrukce · Hrubé stavby</p>
+    </div></footer>
+</body>
+</html>

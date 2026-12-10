@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interní portál · Stavěj s radostí</title>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="dashboard-management.css">
+  <link rel="stylesheet" href="project-register.css">
+  <link rel="stylesheet" href="payroll-register.css">
+  <link rel="stylesheet" href="project-access.css">
+  <link rel="stylesheet" href="project-crews.css">
+  <link rel="stylesheet" href="project-overview.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="project-register.js"></script>
+  <script defer src="payroll-register.js"></script>
+  <script defer src="project-access.js"></script>
+  <script defer src="navigation-icons.js"></script>
+  <script defer src="searchable-picker.js"></script>
+  <script defer src="project-crews.js"></script>
+  <script defer src="portal.js"></script>
+</head>
+<body class="portal-app">
+  <a class="skip" href="#workspace">Přeskočit na obsah</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="brand" href="#prehled"><span class="brand-mark" aria-hidden="true"></span><span><b>stavěj</b> s radostí<span class="brand-period">.</span></span></a>
+        <button class="sidebar-close button" type="button" id="sidebar-close">Zavřít</button>
+      </div>
+      <nav id="navigation" aria-label="Hlavní navigace"></nav>
+      <a class="nav-link" href="../index.html">Veřejný web</a>
+      <a class="brief-link" href="NAVRH.md">Rozsah a pracovní toky <span aria-hidden="true">↗</span></a>
+    </aside>
+    <button class="sidebar-scrim" type="button" id="sidebar-scrim" aria-label="Zavřít menu" tabindex="-1"></button>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-context">
+          <button type="button" class="button mobile-menu" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+          <span id="breadcrumb">Moje práce</span>
+        </div>
+        <div class="topbar-tools">
+          <button type="button" class="network" id="network-toggle" aria-pressed="false" title="Simulovat stav připojení"><span class="signal" aria-hidden="true"></span><span id="network-text">Online</span></button>
+          <label class="role-switch"><span>Role v ukázce</span><select id="role" aria-label="Role v ukázce">
+            <option value="vedeni">Vedení</option><option value="obchod">Obchod / rozpočet</option><option value="priprava">Projektová příprava</option><option value="stavba">Stavbyvedoucí</option><option value="mistr">Mistr</option><option value="ucetni">Účetní</option><option value="dozor">Externí dozor</option>
+          </select></label>
+        </div>
+      </header>
+      <main id="workspace" tabindex="-1"><noscript>Pro proklik ukázkou je potřeba povolit JavaScript.</noscript></main>
+      <p class="toast" id="notification" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</body>
+</html>

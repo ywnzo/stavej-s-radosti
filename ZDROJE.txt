@@ -1,0 +1,29 @@
+Vizuální reference
+EllisDon — https://www.ellisdon.com/
+SDC Capabilities — https://www.sdc.co.uk/capabilities/
+
+Ilustrační fotografie
+detail.webp — alleksana, Pexels 10610731
+https://www.pexels.com/photo/modern-house-facade-10610731/
+remeslo.webp — Mikael Blomkvist, Pexels 8961526
+https://www.pexels.com/photo/people-doing-work-in-the-construction-site-8961526/
+hruba.webp — D Goug, Pexels 37627540
+https://www.pexels.com/photo/wooden-house-under-construction-on-sunny-day-37627540/
+https://www.pexels.com/license/
+
+Figtree — SIL Open Font License 1.1. Licenční text je v assets/FONT-LICENSE.txt.
+
+Fotografie v kartách Rozsah prací ve Výhledu
+rozsah-dum.webp — Max Vakhtbovych, Pexels 8134821
+https://www.pexels.com/photo/modern-house-exterior-design-8134821/
+rozsah-konstrukce.webp — Ron Lach, Pexels 8830259
+https://www.pexels.com/photo/wooden-construction-of-a-house-8830259/
+
+Fotografie v kartách Projekty a reference ve Výhledu
+projekt-dum.webp — Pixasquare Studio, Pexels 1115804
+https://www.pexels.com/photo/white-2-storey-house-near-trees-1115804/
+projekt-strecha.webp — Erik Schereder, Pexels 4786538
+https://www.pexels.com/photo/the-attic-window-of-a-house-under-a-blue-sky-4786538/
+Stejná fotografie je v interním portálu jako strecha.jpg.
+projekt-konstrukce.webp — Boris Hamer, Pexels 14367440
+https://www.pexels.com/photo/men-in-helmets-working-on-building-site-14367440/

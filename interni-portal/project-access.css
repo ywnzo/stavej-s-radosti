@@ -1,0 +1,55 @@
+.access-members ul { list-style: none; padding: 0; margin: 0; }
+.access-members small { color: var(--muted); }
+.access-members { border-block-start: 1px solid var(--table-rule); padding: .75rem 1rem; }
+.access-members h3 { margin-block-end: .38rem; }
+.access-members h3 small { font-weight: 400; }
+.access-members li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; padding-block: .45rem; }
+.access-members li + li { border-block-start: 1px solid var(--table-rule); }
+.access-person { display: flex; align-items: center; flex: 1 1 10rem; min-inline-size: 0; gap: .6rem; }
+.access-person small { display: block; }
+.access-initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--soft-blue);
+  color: var(--heading);
+  font-size: var(--caption-size);
+  font-weight: 740;
+}
+.access-row-actions { display: flex; margin-inline-start: auto; gap: .35rem; }
+.button.access-icon { padding: 0; inline-size: 2rem; min-block-size: 2rem; }
+.access-icon .nav-icon { inline-size: 1rem; block-size: 1rem; }
+.button.has-custom-access { background: var(--soft-blue); }
+.plan-dialog.project-access-dialog { width: min(43rem, calc(100% - 1rem)); }
+.project-access-dialog:modal, .project-access-dialog::backdrop { overscroll-behavior: contain; }
+.project-access-dialog::backdrop { overflow: hidden; }
+.access-permission-scroll { position: relative; border: 1px solid var(--table-rule); border-radius: var(--radius-card); }
+.access-permission-table { min-inline-size: 27rem; }
+.access-permission-table :is(td, th) { vertical-align: middle; }
+.access-permission-table :is(td, th):not(:first-child) { text-align: center; }
+.access-permission-table td:has(.access-permission-control) { padding: .15rem; }
+.access-permission-table th small { display: block; color: var(--muted); font-weight: 400; }
+.access-permission-context { margin-block: .45rem .8rem; color: var(--muted); font-size: var(--meta-size); }
+.access-permission-control { display: inline-grid; place-items: center; inline-size: 2.25rem; min-block-size: 2.25rem; cursor: pointer; }
+.access-permission-control:has(:disabled) { cursor: auto; }
+.access-permission-control input { inline-size: 1rem; block-size: 1rem; accent-color: var(--primary); }
+.access-permission-actions { justify-content: space-between; }
+.project-access-dialog .forms .button { min-block-size: var(--action-height); }
+@supports (top: anchor(bottom)) {
+  .project-access-dialog .catalog-picker-options {
+    position-anchor: auto;
+    inline-size: anchor-size(width);
+  }
+}
+@media (width <= 32rem) {
+  .project-access-dialog [data-form="assignment"] .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .access-permission-table { min-inline-size: 17rem; }
+  .access-permission-table th { padding-inline: .35rem; hyphens: auto; }
+}
+@media (pointer: coarse) {
+  .button.access-icon { inline-size: 44px; min-block-size: 44px; }
+  .access-permission-control { inline-size: 44px; min-block-size: 44px; }
+}

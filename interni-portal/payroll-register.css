@@ -1,0 +1,61 @@
+.payroll-register { container: payroll / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--filter-stack-gap); }
+.payroll-filters { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(8.5rem, .8fr) minmax(11rem, 1fr); }
+.payroll-period button { inline-size: 100%; }
+.payroll-register .panel-head { align-items: center; padding: .85rem 1rem; }
+.payroll-register .data-table { min-inline-size: 44rem; }
+.payroll-register .data-table :is(th, td):first-child { inline-size: 4.65rem; }
+.payroll-register .data-table :is(th, td):nth-child(5) { text-align: end; white-space: nowrap; }
+.payroll-register .data-table th:nth-child(5) button { justify-content: end; }
+.payroll-register .data-table .payroll-record { font-weight: 720; }
+.payroll-register .data-table input[type="checkbox"], .payroll-selection input { accent-color: var(--primary); }
+.payroll-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  margin-inline: 1rem;
+  padding-block: .4rem .7rem;
+  color: var(--muted);
+  font-size: var(--meta-size);
+}
+.payroll-selection label { display: inline-flex; gap: .45rem; align-items: center; min-block-size: 2rem; cursor: pointer; }
+.payroll-selection label:has(input:disabled) { cursor: auto; }
+#payroll-selection-status { font-variant-numeric: tabular-nums; }
+.payroll-page-footer .offer-pager { border: 0; padding: 0; }
+.plan-dialog.payroll-detail-dialog { width: min(42rem, calc(100% - 1rem)); }
+.plan-dialog.payroll-range-dialog { width: min(25rem, calc(100% - 1rem)); }
+.payroll-detail-dialog:modal, .payroll-range-dialog:modal { overscroll-behavior: contain; }
+.payroll-detail-dialog::backdrop, .payroll-range-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.payroll-range-dialog h2 { margin-block-end: .3rem; }
+#payroll-range-summary { color: var(--muted); font-size: var(--meta-size); min-block-size: 2.45em; }
+.payroll-calendar-heading { display: flex; justify-content: space-between; align-items: center; gap: .35rem; margin-block: .4rem; }
+.payroll-calendar-heading strong { color: var(--heading); }
+.button.payroll-month-arrow { inline-size: 2.55rem; min-block-size: 2.55rem; padding: 0; }
+.payroll-month-arrow::before { content: ''; inline-size: .45rem; block-size: .45rem; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
+.payroll-month-arrow[data-month="1"]::before { transform: rotate(225deg); }
+.payroll-calendar { table-layout: fixed; border-collapse: separate; border-spacing: 0 .12rem; }
+.payroll-calendar :is(th, td) { border: 0; padding: 0; text-align: center; }
+.payroll-calendar th { padding-block: .3rem; background: transparent; color: var(--muted); }
+.payroll-calendar td[aria-selected="true"] { background: var(--panel-tint); }
+.payroll-calendar td:has([data-range-edge]):first-child, .payroll-calendar td[aria-selected="true"]:not([aria-selected="true"] + td) { border-start-start-radius: var(--field-radius); border-end-start-radius: var(--field-radius); }
+.payroll-calendar td[aria-selected="true"]:not(:has(+ td[aria-selected="true"])) { border-start-end-radius: var(--field-radius); border-end-end-radius: var(--field-radius); }
+.payroll-calendar button { inline-size: 100%; min-block-size: 2.4rem; padding: 0; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: var(--field-radius); font-weight: 400; font-variant-numeric: tabular-nums; }
+.payroll-calendar button[data-other-month] { color: var(--muted); }
+.payroll-calendar button[aria-current="date"] { border-color: var(--input); font-weight: 720; }
+.payroll-calendar button:hover { border-color: var(--primary); }
+.payroll-calendar button[data-range-edge] { color: var(--paper); background: var(--primary); font-weight: 720; }
+.payroll-calendar button:focus-visible { outline-offset: -2px; }
+.payroll-range-actions { margin-block-start: .8rem; gap: .4rem; justify-content: end; }
+.payroll-range-actions > :first-child { margin-inline-end: auto; }
+.payroll-range-actions .button { min-block-size: 2.65rem; padding: .35rem .7rem; font-size: var(--caption-size); }
+@container payroll (width < 38rem) {
+  .payroll-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .payroll-filters > :first-child, .payroll-period { grid-column: 1 / -1; }
+}
+@media (width <= 25rem) {
+  .payroll-range-actions > :first-child { flex-basis: 100%; }
+}
+@media (pointer: coarse) {
+  .payroll-range-actions .button, .button.payroll-month-arrow, .payroll-calendar button { min-block-size: 44px; }
+}

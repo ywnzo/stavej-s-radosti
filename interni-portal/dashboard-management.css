@@ -1,0 +1,169 @@
+.management-dashboard {
+  --management-rule: color-mix(in srgb, var(--line), var(--paper) 46%);
+  display: grid;
+  gap: 1rem;
+}
+.management-dashboard a:not(.button) { text-decoration: none; }
+.management-dashboard a:not(.button):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
+.management-dashboard .dashboard-metrics dd a:hover { color: var(--primary-hover); }
+.management-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.management-layout > * { min-inline-size: 0; }
+.management-layout .panel-head { min-block-size: 3.8rem; padding: .75rem 1rem; }
+.management-layout .panel-head a { font-size: var(--meta-size); color: var(--muted); }
+
+.management-payment-chart { padding: 0 1rem .85rem; }
+.management-chart-context { padding-block-end: .3rem; font-size: var(--meta-size); }
+.management-chart-summary { display: flex; align-items: end; justify-content: space-between; gap: .5rem; margin-block: .45rem .25rem; }
+.management-chart-summary small { display: block; }
+.management-chart-summary strong { display: block; margin-block-start: .12rem; font-size: var(--metric-size); line-height: 1.12; font-variant-numeric: tabular-nums; }
+.management-chart {
+  --plot-height: 9.675rem;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: .45rem;
+  margin-block: 1.8rem .5rem;
+  font-size: var(--caption-size);
+  font-variant-numeric: tabular-nums;
+}
+.management-chart-axis { block-size: var(--plot-height); color: var(--muted); position: relative; }
+.management-chart-axis > span:not(.management-chart-unit) { position: absolute; inset-inline-end: 0; transform: translateY(-50%); }
+.management-chart-axis > span:nth-child(2) { inset-block-start: 0; }
+.management-chart-axis > span:nth-child(3) { inset-block-start: 33.333%; }
+.management-chart-axis > span:nth-child(4) { inset-block-start: 66.667%; }
+.management-chart-axis > span:nth-child(5) { inset-block-start: 100%; }
+.management-chart-unit { position: absolute; inset: auto 0 calc(100% + .4rem) auto; white-space: nowrap; }
+.management-chart-scale { position: relative; min-inline-size: 0; }
+.management-chart-area, .management-chart-line, .management-chart-lines {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--plot-height);
+  pointer-events: none;
+}
+.management-chart-lines { display: flex; flex-direction: column; justify-content: space-between; }
+.management-chart-lines > span { border-block-start: 1px solid var(--management-rule); }
+.management-chart-lines > span:last-child { border-color: var(--line); }
+.management-chart-area { background: linear-gradient(180deg, color-mix(in srgb, var(--primary), var(--soft-blue) 70%), var(--canvas)); }
+.management-chart-line { background: var(--primary); }
+.management-chart-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.management-chart-day {
+  position: relative;
+  min-inline-size: 0;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 0 .1rem .12rem;
+  block-size: calc(var(--plot-height) + 1.85rem);
+  background: transparent;
+  border: 0;
+  font-size: var(--caption-size);
+}
+.management-chart-day::before { content: ''; position: absolute; inset: 0 auto 1.85rem 50%; border-inline-start: 1px solid transparent; }
+.management-chart-day[aria-pressed=true]::before { border-inline-start: 1px dashed var(--input); }
+.management-chart-marker {
+  position: absolute;
+  inset: calc(var(--plot-height) * var(--position)) auto auto 50%;
+  inline-size: .44rem;
+  block-size: .44rem;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+.management-chart-day[aria-pressed=true] .management-chart-marker { background: var(--primary); outline: 2px solid var(--paper); inline-size: .67rem; block-size: .67rem; }
+.management-chart-day[aria-pressed=true] .management-chart-date { color: var(--primary-hover); font-weight: 750; }
+.management-chart-day:hover .management-chart-date { color: var(--primary-hover); text-decoration: underline; text-underline-offset: .15em; }
+.management-chart-date { color: var(--muted); white-space: nowrap; }
+.management-payment-detail {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .5rem .85rem;
+  border-block-start: 1px solid var(--management-rule);
+  padding-block-start: .64rem;
+  min-block-size: 3.35rem;
+}
+.management-selected-day { display: grid; align-content: start; padding-inline-end: .85rem; border-inline-end: 1px solid var(--management-rule); font-variant-numeric: tabular-nums; }
+.management-selected-day time, .management-payment-detail > p { color: var(--muted); font-size: var(--meta-size); }
+.management-payment-links { display: grid; align-content: start; list-style: none; margin: 0; padding: 0; font-size: var(--caption-size); line-height: 1.35; gap: .25rem; }
+.management-payment-links li { display: flex; justify-content: space-between; align-items: start; gap: .45rem; }
+.management-payment-links span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.management-agenda-period { padding: 0 1rem .45rem; font-size: var(--meta-size); }
+.management-timeline { --milestone-row-size: 3.625rem; min-block-size: calc(5 * var(--milestone-row-size)); list-style: none; margin: 0; padding: 0; }
+.management-timeline li { display: flex; align-items: center; gap: .65rem; min-block-size: var(--milestone-row-size); border-block-start: 1px solid var(--management-rule); padding: .3rem 1rem; font-size: var(--text-size); }
+.management-timeline time { min-inline-size: 3rem; color: var(--heading); font-size: var(--caption-size); font-weight: 710; }
+.management-timeline li > div { min-inline-size: 0; }
+.management-timeline a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 700; line-height: 1.18; }
+.management-timeline small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.management-crew-note { block-size: 3.8rem; padding: .62rem 1rem; border-block-start: 1px solid var(--management-rule); background: var(--canvas); border-radius: 0 0 var(--radius-panel) var(--radius-panel); line-height: 1.35; font-size: var(--meta-size); }
+.management-crew-note ul { max-block-size: 1.35em; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.management-crew-note li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.management-work-panel {
+  --work-row-height: 3.625rem;
+  --work-table-heading: 2.8rem;
+  grid-column: 1 / -1;
+  container-type: inline-size;
+}
+.management-work-rows { --work-scroll-space: 0rem; min-block-size: calc(5 * var(--work-row-height) + var(--work-table-heading) + var(--work-scroll-space) + 1px); }
+.management-work-rows [data-dashboard-page][inert] { display: none; }
+.management-work-rows .table-scroll { overflow-x: auto; }
+.management-projects table { min-inline-size: 50rem; }
+.management-work-panel table { table-layout: fixed; }
+.management-work-panel thead tr { block-size: var(--work-table-heading); }
+.management-work-panel tbody tr { block-size: var(--work-row-height); }
+.management-work-panel th, .management-work-panel td { line-height: 1.2; overflow-wrap: anywhere; }
+.management-work-panel th { padding-block: .36rem; }
+.management-work-panel td { padding-block: .22rem; }
+.management-work-panel small { display: block; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.management-projects tbody td:first-child br { display: none; }
+.management-work-panel :is(tbody td:first-child a, .dashboard-cell-text) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.18;
+}
+.management-projects thead th:first-child { width: 22%; }
+.management-projects thead th:nth-child(2) { width: 12.5%; }
+.management-projects thead th:nth-child(3) { width: 19%; }
+.management-projects thead th:nth-child(4) { width: 11%; }
+.management-projects thead th:nth-child(5) { width: 12.5%; }
+.management-projects td:nth-child(5) { padding-inline: .35rem; }
+.management-projects td:nth-child(5) .status { white-space: nowrap; }
+.management-work-panel :is(th, td).number { white-space: normal; }
+.management-work-panel td.number { white-space: nowrap; }
+.management-tasks thead th:first-child { width: 40%; }
+.management-tasks thead th:nth-child(2) { width: 17%; }
+.management-tasks thead th:nth-child(3) { width: 27%; }
+.management-work-panel .dashboard-pager { min-block-size: 3rem; padding: .35rem 1rem; border-color: var(--management-rule); }
+.management-work-panel .dashboard-pager .button { min-block-size: 1.95rem; padding: .22rem .58rem; }
+.dashboard-pager-controls { display: flex; gap: .45rem; }
+
+@container (inline-size < 50rem) {
+  .management-work-rows { --work-scroll-space: 1.1rem; }
+}
+@media (max-width: 62rem) {
+  .management-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .management-chart { --plot-height: 7rem; grid-template-columns: 1.95rem minmax(0, 1fr); gap: .3rem; }
+  .management-chart-month { display: none; }
+  .management-payment-detail { grid-template-columns: 1fr; }
+  .management-selected-day { display: flex; gap: .5rem; align-items: baseline; border: 0; padding: 0; }
+  .management-work-panel { --work-row-height: 4.35rem; }
+  .management-work-panel .panel-head { min-block-size: 4.7rem; }
+  .management-tasks table, .management-tasks tbody { display: block; }
+  .management-tasks thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .management-tasks tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .16rem .55rem; border-block-start: 1px solid var(--table-rule); padding: .38rem 1rem; }
+  .management-tasks tbody td { border: 0; padding: 0; }
+  .management-tasks tbody td:nth-child(2) { text-align: end; }
+  .management-tasks tbody td:nth-child(n+3) { color: var(--muted); font-size: var(--caption-size); }
+  .management-work-panel .dashboard-pager .button { min-block-size: 2.75rem; }
+  .management-work-panel .dashboard-pager { min-block-size: 3.55rem; }
+}
+@media (max-width: 23rem) {
+  .management-work-panel .panel-head { min-block-size: 6.25rem; flex-direction: column; align-items: flex-start; justify-content: center; }
+}
+@media (forced-colors: active) {
+  .management-chart-line, .management-chart-day[aria-pressed=true] .management-chart-marker { background: CanvasText; forced-color-adjust: none; }
+}

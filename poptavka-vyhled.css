@@ -1,0 +1,177 @@
+.inquiry {
+  --form-rule: #768aa4;
+  --form-error: #9b342c;
+  background: var(--main);
+}
+
+.inquiry:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -4px;
+}
+
+.inquiry .form-layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--item-gap);
+}
+
+.inquiry .form-layout form {
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.inquiry .form-layout legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inquiry-main h2 {
+  color: var(--main);
+  font-size: clamp(2.15rem, 1.3rem + 3.25vw, 4.15rem);
+  font-weight: 500;
+  text-wrap: initial;
+}
+
+.inquiry-main strong { font-weight: 695; }
+
+.inquiry .fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.3rem;
+  margin-block-start: 1.5rem;
+}
+
+.inquiry .field label { font-size: .94rem; }
+
+.inquiry .field-error {
+  color: var(--form-error);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.inquiry .field :is(input, textarea) {
+  padding: .5rem .15rem;
+  border: 0;
+  border-block-end: 1px solid var(--form-rule);
+  border-radius: 0;
+  background: var(--white);
+}
+
+.inquiry .field textarea { resize: none; }
+
+.inquiry .field :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.inquiry .field :is(input, textarea):focus {
+  border-block-end-color: var(--main);
+  box-shadow: inset 0 -2px var(--main);
+  outline: 2px solid transparent;
+}
+
+.inquiry .field :is(input, textarea)[aria-invalid="true"] {
+  border-block-end-color: var(--form-error);
+  box-shadow: inset 0 -1px var(--form-error);
+  outline: 2px solid transparent;
+}
+
+.inquiry .field :is(input, textarea)[aria-invalid="true"]:focus {
+  box-shadow: inset 0 -2px var(--form-error);
+}
+
+.inquiry-photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-block-size: clamp(15rem, 33vw, 31rem);
+  padding: clamp(1.25rem, 3vw, 2.8rem);
+  overflow: clip;
+  border-radius: 14px;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.inquiry-photo img,
+.inquiry-photo::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.inquiry-photo img { z-index: -2; object-position: 55% center; }
+
+.inquiry-photo::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg, var(--ink), rgb(16 41 71 / .83) 45%, transparent 85%);
+}
+
+.inquiry-photo blockquote {
+  max-inline-size: 40ch;
+  margin: 0;
+  font-size: clamp(1.1rem, .9rem + .8vw, 1.55rem);
+  line-height: 1.4;
+}
+
+.inquiry-photo figcaption {
+  margin-block-start: .6rem;
+  color: var(--white);
+  font-weight: 675;
+}
+
+.inquiry .send-line {
+  margin-block-start: 1.25rem;
+}
+
+.inquiry .send-line .button {
+  min-block-size: 3rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+}
+
+.inquiry .button[aria-disabled="true"] {
+  cursor: wait;
+  background: var(--muted);
+}
+
+.inquiry .form-status:not(:empty) {
+  margin-block-start: .75rem;
+  padding: .65rem .85rem;
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--mist);
+}
+
+.inquiry .form-status[data-state="error"] {
+  color: var(--form-error);
+  background: #faeeec;
+}
+
+@media (min-width: 37rem) {
+  .inquiry .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 54rem) {
+  .inquiry .form-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+}
+
+@media (forced-colors: active) {
+  .inquiry .field :is(input, textarea):focus-visible {
+    outline-color: Highlight;
+    outline-offset: 2px;
+  }
+
+  .inquiry-photo :is(blockquote, figcaption) {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

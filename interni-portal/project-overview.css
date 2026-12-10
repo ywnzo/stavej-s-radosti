@@ -1,0 +1,80 @@
+[data-project-overview]:has(.board-overview) .project-masthead {
+  align-items: center; padding: 0; border: 0; background: transparent; margin-block-end: .75rem;
+}
+[data-project-overview]:has(.board-overview) .project-section-heading { display: none; }
+.board-overview, .board-body { display: grid; gap: .85rem; min-inline-size: 0; }
+.project-overview-team.summary {
+  display: flex; flex-wrap: wrap; align-items: start; gap: .55rem 2rem; margin: 0;
+}
+.project-overview-team > div { min-inline-size: 0; }
+.project-overview-team .project-map-link { inline-size: 1.5rem; block-size: 1.5rem; }
+.board-overview .project-health {
+  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  gap: 0; padding: 0; border-radius: var(--radius-panel);
+}
+.board-overview .project-health > div { min-inline-size: 0; padding: .6rem .8rem; }
+.board-overview .project-health > div + div { border-inline-start: 1px solid var(--metric-divider); }
+.board-body > *, .board-body .panel { min-inline-size: 0; }
+.board-body .project-follow-up, .board-body .project-evidence { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+.board-body .project-follow-up { --follow-up-inset: 1.15rem; margin-block-start: .4rem; }
+.board-body .gantt-scroll { --gantt-label: 10.5rem; --gantt-day: 3.25rem; border-radius: 0; }
+.board-body .gantt-toolbar { gap: .45rem; padding: .65rem .85rem; }
+.board-body .gantt-toolbar .button:not([data-gantt-pan]) {
+  min-block-size: 2rem; padding: .24rem .65rem;
+}
+.board-body .gantt-table .gantt-name { padding: .32rem .65rem; }
+.board-body .gantt-table thead time { white-space: nowrap; }
+.board-body .gantt-row-axis { min-block-size: 3.1rem; }
+.board-body .project-follow-up .panel-head { align-items: center; padding: .95rem var(--follow-up-inset) .85rem; }
+.board-body .project-follow-up .panel-body { padding: 0 var(--follow-up-inset); }
+.board-body .project-task-list > li { padding: .65rem var(--follow-up-inset); }
+.board-body .project-task-list > li:has(> .project-subtask-list) { padding-block-end: .65rem; }
+.board-body .project-task-row { flex-wrap: nowrap; gap: .5rem; }
+.board-body .project-task-row > label { flex-basis: 0; min-block-size: 2rem; }
+.board-body .project-subtask-list { display: none; }
+.board-subtask-count, .board-body .project-task-description, .board-body .project-task-meta {
+  display: block; margin-inline-start: 1.8rem; font-size: var(--meta-size); color: var(--muted);
+}
+.board-body .journal-evidence-rows li { position: relative; padding-block: .85rem; }
+.board-body .journal-evidence-rows li:has(> .journal-evidence-actions) { padding-inline-end: 2.45rem; }
+.board-body .journal-evidence-rows li > .journal-evidence-actions { position: absolute; inset-block-start: .7rem; inset-inline-end: 0; margin: 0; }
+.board-body .journal-evidence-row-head { flex-wrap: nowrap; }
+.board-body .project-task-row > label > span,
+.board-body .project-task-description,
+.board-body .journal-evidence-row-head > strong,
+.board-body .journal-evidence-rows p {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  min-inline-size: 0; overflow: hidden; overflow-wrap: anywhere;
+}
+.board-body .journal-evidence-row-head :is(time, .status) { flex-shrink: 0; }
+.board-pager {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .55rem;
+  padding: .32rem .8rem; border-block-start: 1px solid var(--table-rule);
+  color: var(--muted); font-size: var(--meta-size); font-variant-numeric: tabular-nums;
+}
+.project-follow-up .board-pager { padding: .6rem var(--follow-up-inset); }
+.board-pager-controls, .board-pager [data-board-navigation] { display: flex; align-items: center; gap: .2rem; }
+.board-pager-controls { flex-wrap: wrap; gap: .45rem; }
+.board-pager label { display: inline-flex; align-items: center; gap: .3rem; }
+.board-pager select { min-block-size: 1.65rem; }
+.board-pager .button { inline-size: 1.65rem; min-block-size: 1.65rem; padding: 0; line-height: 1; }
+@container (min-width: 60rem) {
+  .board-body .project-follow-up { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .board-body .project-evidence { display: contents; }
+}
+@container (max-width: 44rem) {
+  .board-overview .project-health { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-overview .project-health > div:nth-child(n+3) { border-block-start: 1px solid var(--metric-divider); }
+  .board-overview .project-health > div:nth-child(odd) { border-inline-start: 0; }
+  .board-overview .project-health > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .board-body .gantt-scroll { --gantt-label: 8.5rem; }
+}
+@container (max-width: 25rem) {
+  .board-body .project-follow-up { --follow-up-inset: .9rem; }
+}
+@media (pointer: coarse) {
+  .project-overview-team .project-map-link { inline-size: 2rem; block-size: 2rem; }
+  .board-pager .button, .board-body .offer-line-icon { min-block-size: 36px; inline-size: 36px; }
+  .board-pager select { min-block-size: 36px; }
+  .board-body .journal-evidence-rows li:has(> .journal-evidence-actions) { padding-inline-end: 2.75rem; }
+}

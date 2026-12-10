@@ -1,0 +1,85 @@
+@media (prefers-reduced-motion: no-preference) {
+  .view-photos > .image-link { overflow: clip; }
+
+  .view-photos > .view-work > img {
+    transform:
+      translateY(calc(var(--hero-scroll-progress, 0) * clamp(-1.75rem, -3vw, -.9rem)))
+      scale(calc(1 + .26 * var(--hero-scroll-progress, 0)));
+  }
+
+  .view-photos > .view-house > img {
+    transform:
+      translateY(calc(var(--hero-scroll-progress, 0) * clamp(.65rem, 2vw, 1.3rem)))
+      scale(calc(1 + .2 * var(--hero-scroll-progress, 0)));
+  }
+
+  .view-photos.hero-opening > .image-link > img {
+    animation: vyhled-hero-photo 1100ms cubic-bezier(.27, .34, .3, 1) backwards;
+  }
+
+  .view-photos.hero-opening > .view-house > img {
+    --hero-reveal-top: 23%;
+    --hero-reveal-end: 0%;
+    animation-delay: 125ms;
+  }
+
+  .scroll-ready {
+    --vyhled-entry-state: paused;
+    --vyhled-entry-ease: cubic-bezier(.24, .3, .31, 1);
+  }
+
+  .scroll-ready.scroll-entered { --vyhled-entry-state: running; }
+
+  .scope-track.scroll-ready { --scope-card-entry-duration: 480ms; }
+
+  .scope-track.scroll-ready > .scope-card {
+    animation: vyhled-card-entry var(--scope-card-entry-duration) var(--vyhled-entry-ease)
+      backwards var(--vyhled-entry-state);
+  }
+
+  .scope-track.scroll-ready > .scope-card:nth-child(2) { animation-delay: var(--scope-card-entry-duration); }
+  .scope-track.scroll-ready > .scope-card:nth-child(3) { animation-delay: calc(var(--scope-card-entry-duration) * 2); }
+
+  .build-process-photo.scroll-ready {
+    animation: vyhled-photo-reveal 1450ms var(--vyhled-entry-ease) backwards var(--vyhled-entry-state);
+  }
+
+  .build-stages.scroll-ready > li:not(:last-child)::before {
+    transform-origin: top;
+    animation: vyhled-stage-line 650ms linear backwards var(--vyhled-entry-state);
+  }
+
+  .build-stages.scroll-ready > li:nth-child(2)::before { animation-delay: 165ms; }
+  .build-stages.scroll-ready > li:nth-child(3)::before { animation-delay: 330ms; }
+
+  .build-portfolio-track.scroll-ready .build-portfolio-photo > img,
+  .build-faq-media.scroll-ready > img,
+  .inquiry-photo.scroll-ready > img {
+    animation: vyhled-photo-settle 1550ms var(--vyhled-entry-ease) backwards var(--vyhled-entry-state);
+  }
+
+  @keyframes vyhled-card-entry {
+    from { transform: translateY(2.75rem); opacity: .8; }
+    to { transform: none; opacity: 1; }
+  }
+
+  @keyframes vyhled-hero-photo {
+    from { clip-path: inset(var(--hero-reveal-top, 0%) var(--hero-reveal-end, 25%) 0 0 round 14px); }
+    to { clip-path: inset(0 0 0 0 round 14px); }
+  }
+
+  @keyframes vyhled-photo-reveal {
+    from { clip-path: inset(0 50% 0 0 round 12px); }
+    to { clip-path: inset(0 0 0 0 round 12px); }
+  }
+
+  @keyframes vyhled-stage-line {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes vyhled-photo-settle {
+    from { transform: scale(1.22) translateY(4%); }
+    to { transform: none; }
+  }
+}
