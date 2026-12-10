@@ -22,7 +22,7 @@
 .build-portfolio h2 strong { font-weight: 695; }
 
 .build-portfolio-track {
-  --project-card-width: min(81vw, 25rem);
+  --project-card-width: 100%;
   position: relative;
   display: grid;
   grid-auto-flow: column;
@@ -32,7 +32,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  margin: var(--heading-gap) 0 0;
+  margin-block: var(--heading-gap) 0;
   padding: .35rem calc((100% - var(--project-card-width)) / 2);
   list-style: none;
 }
@@ -142,5 +142,8 @@
 }
 
 @media (min-width: 48rem) {
-  .build-portfolio-track { --project-card-width: clamp(20rem, 36vw, 58rem); }
+  .build-portfolio-track {
+    --project-card-width: clamp(20rem, 36vw, 58rem);
+    inline-size: auto;
+  }
 }
