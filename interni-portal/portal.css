@@ -124,8 +124,8 @@ small { font-size: var(--meta-size); }
 .brand-mark { flex: 0 0 1.18rem; height: 1.02rem; position: relative; border: 1.5px solid var(--soft-blue); border-top: 0; margin-top: .34rem; }
 .brand-mark::before { content: ''; width: 1rem; height: 1rem; position: absolute; left: 0; bottom: .42rem; border-top: 1.5px solid var(--soft-blue); border-left: 1.5px solid var(--soft-blue); transform: rotate(45deg); }
 .sidebar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .08rem; }
-.nav-link, .brief-link { color: inherit; display: flex; align-items: center; gap: .5rem; min-height: 2.2rem; text-decoration: none; border-radius: var(--radius-card); padding: .35rem .62rem; font-size: var(--meta-size); line-height: 1.25; }
-.nav-link:hover, .brief-link:hover { background: var(--primary-hover); }
+.nav-link { color: inherit; display: flex; align-items: center; gap: .5rem; min-height: 2.2rem; text-decoration: none; border-radius: var(--radius-card); padding: .35rem .62rem; font-size: var(--meta-size); line-height: 1.25; }
+.nav-link:hover { background: var(--primary-hover); }
 .nav-link[aria-current] { background: var(--soft-blue); color: var(--ink); font-weight: 770; }
 .nav-icon { inline-size: 1.15rem; block-size: 1.15rem; flex: none; stroke-width: 1.7; }
 .project-nav-name { margin: .55rem .62rem .45rem; font-size: var(--field-label-size); line-height: 1.25; font-weight: 760; overflow-wrap: anywhere; }
@@ -133,7 +133,6 @@ small { font-size: var(--meta-size); }
 .company-back::before { content: ''; width: .43rem; height: .43rem; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
 .company-back:hover { text-decoration: underline; }
 .sidebar :focus-visible { outline-color: var(--paper); }
-.brief-link { margin-top: auto; justify-content: space-between; color: var(--paper); font-size: var(--caption-size); }
 .topbar { background: var(--paper); border-bottom: 1px solid var(--line); padding: .65rem clamp(1rem, 3vw, 2.6rem); min-height: 4.1rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 .topbar-context, .topbar-tools, .actions, .inline { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
 #breadcrumb { color: var(--muted); font-size: var(--meta-size); }

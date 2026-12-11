@@ -2827,7 +2827,6 @@ function render(focus = false) {
   const brandLink = document.querySelector('.sidebar .brand');
   if (currentProject) brandLink.removeAttribute('href');
   else brandLink.setAttribute('href', '#prehled');
-  document.querySelector('.brief-link').hidden = Boolean(currentProject);
   document.querySelector('#navigation').innerHTML = currentProject ? projectNavigation(currentProject, params[1], params[2]) :
     '<ul>' + navigationItems.filter(([key]) => allowed(key)).map(([key, title, href]) =>
       navigationLink(key, title, href ?? url(key), activeNavigation === key ? 'page' : '')
