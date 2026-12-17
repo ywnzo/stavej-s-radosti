@@ -1,28 +1,37 @@
 .crew-register { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--filter-stack-gap); container: crews / inline-size; }
 .crew-register-filter { grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem) auto; }
-.crew-register-layout { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(13rem, 1fr); gap: var(--filter-stack-gap); align-items: start; }
-.crew-register-layout .panel-head { align-items: center; flex-wrap: wrap; }
-.crew-register-layout .panel-head .actions .button { min-height: var(--field-control-height); font-size: var(--meta-size); padding: .3rem .7rem; }
+.crew-register-layout { grid-template-columns: minmax(0, 1fr); }
 .crew-register-layout .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: .65rem; }
-.crew-week-scroll { position: relative; scroll-padding-inline-start: 10rem; }
-.crew-week-table { min-inline-size: 36rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.crew-week-scroll { scroll-padding-inline-start: 10rem; }
+.crew-week-table { width: 100%; min-width: 41rem; }
 .crew-week-table thead th:first-child { width: 10rem; }
-.crew-week-table thead th:not(:first-child) { text-align: center; }
 .crew-week-table th[aria-current="date"] { background: var(--soft-blue); color: var(--heading); }
-.crew-week-table tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--paper); }
 .crew-week-table tbody tr[data-selected] th { background: var(--panel-tint); }
-.crew-week-table tbody th small { display: block; font-weight: 400; }
-.crew-week-table .crew-open-slot { padding: 0; border-inline-start: 1px solid var(--table-rule); }
+.crew-week-table td { padding: 0; border-inline-start: 1px solid var(--line); }
 .crew-open-slot button {
   display: block; width: 100%; min-height: 3.75rem; border: 0; background: transparent;
-  color: var(--muted); font-size: 1.15rem; line-height: 1;
+  color: var(--main); font-size: 1.15rem;
 }
-.crew-open-slot button:is(:hover, :focus-visible) { background: var(--panel-tint); color: var(--main); }
+.crew-open-slot button:is(:hover, :focus-visible) { background: var(--panel-tint); }
+.crew-open-slot button:is(:hover, :focus-visible)::before { content: '+'; }
 .crew-week-table td button:focus-visible { outline-offset: -3px; }
 .crew-week-table td.crew-drop { background: var(--soft-blue); box-shadow: inset 0 0 0 2px var(--main); }
+.crew-booking-link { display: block; width: 100%; padding: .45rem .25rem; border: 0; color: var(--ink); background: transparent; text-align: start; }
+.crew-caption { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--caption-size); padding-inline: .2rem; }
 .crew-booking-link[data-action="crew-booking"] { cursor: grab; touch-action: none; user-select: none; }
-.crew-booking-link.crew-dragging { cursor: grabbing; background: var(--main); color: var(--paper); }
-.crew-booking-link + .crew-booking-link { margin-block-start: .25rem; }
+.crew-booking-link.crew-dragging { cursor: grabbing; opacity: .4; }
+.crew-preview {
+  position: fixed; pointer-events: none; z-index: 3; height: 1rem;
+  background: var(--main); border-radius: var(--radius-pill); outline: 2px solid var(--paper);
+}
+.crew-register-layout .gantt-navigation .button { width: auto; font-size: var(--meta-size); }
+.crew-booking-link .gantt-bar { inline-size: 100%; translate: none; position: relative; margin-block-start: .24rem; }
+.crew-booking-link:hover .gantt-bar { outline: 1px solid var(--ink); outline-offset: 2px; }
+.crew-booking-link[data-overlap] .gantt-bar { background: var(--amber); }
+.crew-booking-link [data-edge] { position: absolute; width: 1.15rem; height: 2rem; cursor: ew-resize; }
+.crew-booking-link [data-edge]::after { content: ''; position: absolute; inset: .72rem 50%; border-inline-start: 1px solid white; }
+.crew-start { left: 0; }
+.crew-end { right: 0; }
 .crew-week-table thead th.crew-drop-day { background: var(--main); color: var(--paper); }
 .crew-stage-note, .crew-replace { grid-column: 1 / -1; font-size: var(--meta-size); overflow-wrap: anywhere; }
 .crew-replace { display: flex; align-items: center; gap: .5rem; }
@@ -37,21 +46,13 @@
 .crew-register-layout .queue li { flex-wrap: wrap; }
 .crew-register-layout .queue li > div:first-child { flex: 1 1 9rem; }
 @container crews (width < 27rem) {
-  .crew-week-table tbody th { position: static; }
+  .crew-week-table .gantt-name { position: static; }
   .crew-week-scroll { scroll-padding-inline-start: 0; }
 }
-.crew-week-table .crew-booking { padding: .34rem .4rem; }
 .crew-name-button { padding: 0; border: 0; background: transparent; color: var(--blue); font-weight: 715; text-align: start; }
 .crew-name-button:hover { text-decoration: underline; }
-.crew-booking-link { display: block; width: 100%; min-height: 2.75rem; padding: .24rem .35rem; overflow-wrap: anywhere; background: var(--soft-blue); color: var(--heading); border: 1px solid var(--line); border-radius: var(--field-radius); font-size: var(--caption-size); text-align: start; }
-.crew-booking-link:hover { border-color: var(--primary); }
-.crew-booking-link[data-overlap] { background: var(--amber-bg); color: var(--amber); }
-.crew-booking[colspan="1"] .crew-booking-link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crew-week-legend { padding: .6rem 1rem; border-block-start: 1px solid var(--table-rule); font-size: var(--meta-size); }
 .crew-attendance-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: var(--filter-stack-gap); }
-@container crews (width < 54rem) {
-  .crew-register-layout { grid-template-columns: minmax(0, 1fr); }
-}
 @container crews (width < 38rem) {
   .crew-register-filter { grid-template-columns: minmax(0, 1fr) auto; }
   .crew-register-filter > :first-child { grid-column: 1 / -1; }

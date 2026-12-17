@@ -15,6 +15,7 @@ const crewById = id => byId(projectCrews, id);
 const crewStageName = stage => crewById(stage.crewId)?.name || stage.resource;
 const crewLeadName = crew => accessAccounts[crew.lead]?.[0] ?? '';
 let crewWeekOffset = 0;
+let lastCrewMove;
 let activeCrewId = 'PT-001';
 const crewViewFilters = { query: '', trade: '' };
 
@@ -66,8 +67,8 @@ function crewRegisterResults() {
         stage.crewId === crew.id && stage.start <= days[index] && stage.end >= days[index]);
       if (!current.length) {
         const label = 'Naplánovat nasazení · ' + crew.name + ' · ' + planDateLabel(days[index]);
-        slots.push(editable ? '<td class="crew-open-slot"><button type="button" data-action="crew-booking" data-id="' +
-          crew.id + ':' + days[index] + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">+</button></td>' :
+        slots.push(editable ? '<td class="crew-open-slot' + (days[index] === today ? ' gantt-today' : '') + '"><button type="button" data-action="crew-booking" data-id="' +
+          crew.id + ':' + days[index] + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"></button></td>' :
           '<td class="crew-open-slot" aria-label="Bez nasazení"></td>');
         index++;
         continue;
@@ -82,31 +83,38 @@ function crewRegisterResults() {
         const title = p.name + ' · ' + stage.name + ' · ' + planDateLabel(stage.start) + ' – ' + planDateLabel(stage.end);
         const action = canEditPlan(p) ? 'crew-booking' : 'crew-select';
         const id = action === 'crew-booking' ? p.id + ':stages:' + stage.id : crew.id;
+        const grip = edge => action === 'crew-booking' ? '<span class="crew-' + edge + '" data-edge="' + edge + '"></span>' : '';
         return '<button type="button" class="crew-booking-link" data-action="' + action + '" data-id="' + esc(id) +
           '" title="' + esc(title) + '" aria-label="' + esc(crew.name + ' · ' + title) + '"' +
-          (current.length > 1 ? ' data-overlap' : '') + '><strong>' + esc(p.place) + '</strong>' +
-          (span > 1 ? '<br>' + esc(stage.name) : '') + '</button>';
+          (current.length > 1 ? ' data-overlap' : '') + '><span class="crew-caption">' + esc(p.place + ' · ' + stage.name) +
+          '</span><span class="gantt-bar' + (stage.status === 'Probíhá' ? ' running' : '') + '">' +
+          (stage.start === days[index] ? grip('start') : '') +
+          (stage.end === days[index + span - 1] ? grip('end') : '') + '</span></button>';
       });
       slots.push('<td class="crew-booking" colspan="' + span + '">' + buttons.join('') + '</td>');
       index += span;
     }
     const selected = crew.id === activeCrewId;
-    return '<tr data-crew="' + crew.id + '"' + (selected ? ' data-selected' : '') + '><th scope="row"><button type="button" class="crew-name-button" data-action="crew-select" data-id="' +
+    return '<tr data-crew="' + crew.id + '"' + (selected ? ' data-selected' : '') + '><th class="gantt-name" scope="row"><button type="button" class="crew-name-button" data-action="crew-select" data-id="' +
       crew.id + '" aria-pressed="' + selected + '">' + esc(crew.name) + '</button>' + meta(crew.trade) + '</th>' + slots.join('') + '</tr>';
   }).join('');
-  const pager = '<div class="actions">' + button('Předchozí', 'crew-week', '-7') + button('Další', 'crew-week', '7') + '</div>';
-  const grid = '<div class="table-scroll crew-week-scroll" tabindex="0" role="region" aria-label="Týdenní nasazení part">' +
-    '<table class="data-table crew-week-table"><thead><tr><th scope="col">Parta</th>' + headings + '</tr></thead><tbody>' + rows +
-    '</tbody></table></div><p class="crew-week-legend muted">' + (editable ?
-      'Přes + naplánujete práci. Kliknutím nasazení upravíte, přetažením změníte termín nebo partu.' :
-      'Prázdné pole označuje den bez plánovaného nasazení.') + '</p>';
+  const undo = editable && lastCrewMove && crewBookingSource(lastCrewMove.key) ?
+    button('Vrátit posun', 'crew-undo') : '';
+  const grid = '<section class="panel"><div class="gantt-toolbar"><h3>Nasazení part · ' + date(days[0]) + ' – ' + date(days.at(-1)) +
+    '</h3><div class="actions">' + (editable ? button('Přidat nasazení', 'crew-booking', activeCrewId + ':' +
+      (crewWeekOffset ? days[0] : today), 'primary') : '') + undo +
+    '<span class="gantt-navigation">' + button('Předchozí', 'crew-week', '-7') + button('Dnes', 'crew-week', '0') + button('Další', 'crew-week', '7') + '</span>' +
+    '</div></div><div class="table-scroll crew-week-scroll" tabindex="0" role="region" aria-label="Týdenní nasazení part">' +
+    '<table class="gantt-table crew-week-table"><thead><tr><th class="gantt-name" scope="col">Parta</th>' + headings +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (editable ? '<p class="crew-week-legend muted" role="status">Kliknutím do volného dne přidáte nasazení. Pruh přetáhněte pro přesun, za okraj pro změnu délky.</p>' : '') + '</section>';
   const crew = crewById(activeCrewId);
   const assignments = bookings.filter(({ stage }) => stage.crewId === crew.id).sort((a, b) => a.stage.start.localeCompare(b.stage.start));
   const detail = assignments.length ? queue(assignments.map(({ p, stage }) => [
     link(p.name, projectUrl(p.id, 'harmonogram')), stage.name + ' · ' + date(stage.start) + ' – ' + date(stage.end),
     canEditPlan(p) ? button('Upravit', 'crew-booking', p.id + ':stages:' + stage.id, 'link-button') : '',
   ])) : '<p class="empty">Parta zatím nemá naplánovanou zakázku.</p>';
-  return '<div class="crew-register-layout">' + panel('Nasazení · ' + date(days[0]) + ' – ' + date(days.at(-1)), grid, pager) +
+  return '<div class="crew-register-layout board-body">' + grid +
     panel(crew.name, body('<p class="muted">' + esc(crew.trade) + '</p>' + summary([['Vedoucí', crewLeadName(crew)], ['Obvykle lidí', crew.size]])) + detail) + '</div>';
 }
 
@@ -130,29 +138,29 @@ function crewBookingSource(key) {
   return selected;
 }
 
-function openCrewBooking(key, move) {
+function openCrewBooking(key) {
   if (!canViewCrews()) return;
   const projects = editableCrewProjects();
   const editing = key.includes(':stages:');
   const source = editing ? crewBookingSource(key) : null;
   if (!projects.length || (editing && !source)) return;
   const [crewId, day] = key.split(':');
-  const start = move?.start || source?.item.start || day;
+  const start = source?.item.start || day;
   const fields = field('p', 'Zakázka', { wide: true, value: source?.p.id,
     values: [['', 'Vyberte zakázku'], ...projects.map(p => [p.id, p.name + ' · ' + p.place + ' · ' + p.id])] }) +
     field('stage', 'Etapa', { wide: true, values: [] }) +
     field('name', 'Název etapy') + field('status', 'Stav etapy', { values: ['Plánováno', 'Probíhá', 'Hotovo'] }) +
-    field('crewId', 'Parta', { values: projectCrews.map(c => [c.id, c.name]), value: move?.crewId || source?.item.crewId || crewId }) +
+    field('crewId', 'Parta', { values: projectCrews.map(c => [c.id, c.name]), value: source?.item.crewId || crewId }) +
     field('owner', 'Odpovídá', { required: false, values: [] }) +
     field('start', 'Začátek', { type: 'date', value: start }) +
-    field('end', 'Konec', { type: 'date', value: move?.end || source?.item.end || start }) +
+    field('end', 'Konec', { type: 'date', value: source?.item.end || start }) +
     '<p class="muted crew-stage-note"></p>' +
     '<label class="crew-replace" hidden><input type="checkbox" name="confirmStage"> Potvrzuji změnu vybrané etapy v harmonogramu.</label>';
   const content = form('crew-booking-save', fields, 'Uložit nasazení', editing ? key : '', { dialog: true });
   const removal = editing ? '<div class="section">' + button('Odebrat nasazení', 'crew-remove-review') +
     '<div hidden data-crew-removal><p>Etapa zůstane v harmonogramu bez přiřazené party.</p><div class="actions">' +
     button('Potvrdit odebrání', 'crew-remove', key) + button('Zpět k úpravě', 'crew-remove-cancel') + '</div></div></div>' : '';
-  const dialog = showAccessDialog(move ? 'Přesunout nasazení' : editing ? 'Upravit nasazení' : 'Nové nasazení',
+  const dialog = showAccessDialog(editing ? 'Upravit nasazení' : 'Nové nasazení',
     source ? source.p.name + ' · ' + source.item.name : crewById(crewId).name + ' · ' + planDateLabel(day), content + removal, true);
   if (!dialog) return;
   const editor = dialog.querySelector('[data-form="crew-booking-save"]');
@@ -194,7 +202,6 @@ function openCrewBooking(key, move) {
     if (event.target === controls.stage) selectStage();
     validate();
   });
-  if (move) validate();
   (editing ? controls.crewId : controls.p).focus();
 }
 
@@ -253,7 +260,11 @@ function clearCrewStageUndo(p, stage) {
 
 function finishCrewBooking(p, stage, message, crewId) {
   clearCrewStageUndo(p, stage);
-  main.querySelector('#project-access-dialog').close();
+  const dialog = main.querySelector('#project-access-dialog[open]');
+  if (dialog) {
+    dialog.close();
+    lastCrewMove = undefined;
+  }
   activeCrewId = crewId;
   if (!byId(filteredProjectCrews(), crewId)) {
     Object.assign(crewViewFilters, { query: '', trade: '' });
@@ -269,6 +280,28 @@ function finishCrewBooking(p, stage, message, crewId) {
   const key = CSS.escape(p.id + ':stages:' + stage.id);
   (main.querySelector('.crew-booking-link[data-id="' + key + '"]') ||
     main.querySelector('.crew-name-button[data-id="' + CSS.escape(crewId) + '"]'))?.focus();
+}
+
+function moveCrewBooking(key, values, undo = false) {
+  const source = crewBookingSource(key);
+  if (!canViewCrews() || !source || !canEditPlan(source.p)) return;
+  const { p, item } = source;
+  const conflict = crewConflict(values.crewId, values.start, values.end, item);
+  if (conflict) return notify(conflict);
+  const { start, end, crewId } = item;
+  lastCrewMove = undo ? undefined : { key, before: { start, end, crewId }, after: values };
+  Object.assign(item, values);
+  updatePlanSummary(p);
+  finishCrewBooking(p, item, undo ? 'Posun vrácen' : 'Nasazení přesunuto', item.crewId);
+}
+
+function undoCrewMove() {
+  if (!lastCrewMove) return;
+  const { key, before, after } = lastCrewMove;
+  const item = crewBookingSource(key)?.item;
+  if (!item || Object.keys(after).some(field => item[field] !== after[field]))
+    return notify('Nasazení se mezitím změnilo.');
+  moveCrewBooking(key, before, true);
 }
 
 // Zachováme den, za který uživatel pruh uchopil, i když etapa začala v minulém týdnu.
@@ -287,17 +320,32 @@ document.addEventListener('pointerdown', event => {
   if (!handle || !event.isPrimary || event.button !== 0) return;
   const table = handle.closest('table');
   const from = crewGridPoint(table, event.clientX, event.clientY);
-  if (!from) return;
+  const source = crewBookingSource(handle.dataset.id);
+  if (!from || !source || !canEditPlan(source.p)) return;
+  const edge = event.target.dataset.edge;
+  const hint = main.querySelector('.crew-week-legend');
+  const help = hint.textContent;
+  function proposal(to) {
+    if (!to || (edge && to.crewId !== from.crewId)) return;
+    const delta = to.column - from.column;
+    const start = shiftPlanDate(source.item.start, edge === 'end' ? 0 : delta);
+    const end = shiftPlanDate(source.item.end, edge === 'start' ? 0 : delta);
+    if (start <= end) return { crewId: to.crewId, start, end };
+  }
   const controller = new AbortController();
   const options = { signal: controller.signal };
   let target;
   let dragging = false;
+  const preview = document.createElement('span');
+  preview.className = 'crew-preview';
   function clearTarget() {
+    preview.remove();
     target?.cell.classList.remove('crew-drop');
     target?.header.classList.remove('crew-drop-day');
   }
   function clear() {
     controller.abort();
+    hint.textContent = help;
     handle.classList.remove('crew-dragging');
     clearTarget();
   }
@@ -308,7 +356,20 @@ document.addEventListener('pointerdown', event => {
     handle.classList.add('crew-dragging');
     clearTarget();
     target = crewGridPoint(table, e.clientX, e.clientY);
-    target?.cell.classList.add('crew-drop');
+    const next = proposal(target);
+    hint.textContent = next ? crewById(next.crewId).name + ' · ' + planDateLabel(next.start) + ' – ' + planDateLabel(next.end) : help;
+    if (!next) return;
+    const headers = table.tHead.rows[0].cells;
+    const week = shiftPlanDate(today, crewWeekOffset - 1);
+    const column = day => Math.max(1, Math.min(7, 1 + (calendarDay(day) - calendarDay(week)) / oneDay));
+    const first = headers[column(next.start)].getBoundingClientRect();
+    const last = headers[column(next.end)].getBoundingClientRect();
+    const row = target.cell.getBoundingClientRect();
+    preview.style.left = first.left + 4 + 'px';
+    preview.style.width = last.right - first.left - 8 + 'px';
+    preview.style.top = row.top + row.height / 2 + 'px';
+    document.body.append(preview);
+    target.cell.classList.add('crew-drop');
     target?.header.classList.add('crew-drop-day');
   }, options);
   handle.addEventListener('pointerup', e => {
@@ -323,11 +384,8 @@ document.addEventListener('pointerdown', event => {
     handle.addEventListener('pointerdown', () => handle.removeEventListener('click', preventClick), { once: true });
     const to = crewGridPoint(table, e.clientX, e.clientY);
     if (!to || (from.column === to.column && from.crewId === to.crewId)) return;
-    const source = crewBookingSource(handle.dataset.id);
-    if (!source) return;
-    const delta = to.column - from.column;
-    openCrewBooking(handle.dataset.id, { crewId: to.crewId, start: shiftPlanDate(source.item.start, delta),
-      end: shiftPlanDate(source.item.end, delta) });
+    const next = proposal(to);
+    if (next) moveCrewBooking(handle.dataset.id, next);
   }, options);
   handle.addEventListener('lostpointercapture', clear, options);
   handle.addEventListener('pointercancel', clear, options);

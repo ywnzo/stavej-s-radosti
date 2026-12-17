@@ -3120,6 +3120,7 @@ const command = {
   'journal-archive-retry': () => { loadJournalArchives(); render(true); },
   'crew-create': showCrewCreate,
   'crew-booking': openCrewBooking,
+  'crew-undo': undoCrewMove,
   'crew-remove-review': () => reviewCrewRemoval(true),
   'crew-remove-cancel': () => reviewCrewRemoval(false),
   'crew-remove': removeCrewBooking,
@@ -3130,7 +3131,7 @@ const command = {
     main.querySelector('.crew-name-button[data-id="' + CSS.escape(id) + '"]')?.focus({ preventScroll: true });
   },
   'crew-week': direction => {
-    crewWeekOffset += Number(direction);
+    crewWeekOffset = direction === '0' ? 0 : crewWeekOffset + Number(direction);
     refreshCrewRegister();
     main.querySelector('[data-action="crew-week"][data-id="' + direction + '"]')?.focus();
   },
