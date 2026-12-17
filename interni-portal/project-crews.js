@@ -336,24 +336,29 @@ document.addEventListener('pointerdown', event => {
   const options = { signal: controller.signal };
   let target;
   let dragging = false;
+  const scroll = table.closest('.crew-week-scroll');
   const preview = document.createElement('span');
   preview.className = 'crew-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  const place = document.createElement('strong');
+  place.textContent = source.p.place;
+  const stage = document.createElement('span');
+  stage.textContent = source.item.name;
+  preview.append(place, stage);
   function clearTarget() {
     preview.remove();
-    target?.cell.classList.remove('crew-drop');
+    handle.classList.remove('crew-dragging');
     target?.header.classList.remove('crew-drop-day');
   }
   function clear() {
     controller.abort();
     hint.textContent = help;
-    handle.classList.remove('crew-dragging');
     clearTarget();
   }
   handle.addEventListener('pointermove', e => {
     if (e.pointerId !== event.pointerId) return;
     if (!dragging && Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) < 6) return;
     dragging = true;
-    handle.classList.add('crew-dragging');
     clearTarget();
     target = crewGridPoint(table, e.clientX, e.clientY);
     const next = proposal(target);
@@ -365,12 +370,15 @@ document.addEventListener('pointerdown', event => {
     const first = headers[column(next.start)].getBoundingClientRect();
     const last = headers[column(next.end)].getBoundingClientRect();
     const row = target.cell.getBoundingClientRect();
-    preview.style.left = first.left + 4 + 'px';
-    preview.style.width = last.right - first.left - 8 + 'px';
-    preview.style.top = row.top + row.height / 2 + 'px';
-    document.body.append(preview);
-    target.cell.classList.add('crew-drop');
-    target?.header.classList.add('crew-drop-day');
+    const bounds = scroll.getBoundingClientRect();
+    preview.style.left = first.left - bounds.left + scroll.scrollLeft + 'px';
+    preview.style.width = last.right - first.left + 'px';
+    preview.style.top = row.top - bounds.top + scroll.scrollTop + 'px';
+    preview.style.height = row.height + 'px';
+    stage.hidden = column(next.start) === column(next.end);
+    scroll.append(preview);
+    handle.classList.add('crew-dragging');
+    target.header.classList.add('crew-drop-day');
   }, options);
   handle.addEventListener('pointerup', e => {
     if (e.pointerId !== event.pointerId) return;
