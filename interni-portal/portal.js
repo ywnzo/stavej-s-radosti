@@ -3119,6 +3119,10 @@ const command = {
   'journal-archive-save': saveJournalArchive,
   'journal-archive-retry': () => { loadJournalArchives(); render(true); },
   'crew-create': showCrewCreate,
+  'crew-booking': openCrewBooking,
+  'crew-remove-review': () => reviewCrewRemoval(true),
+  'crew-remove-cancel': () => reviewCrewRemoval(false),
+  'crew-remove': removeCrewBooking,
   'crew-select': id => {
     if (!crewById(id) || !canViewCrews()) return;
     activeCrewId = id;
@@ -3476,6 +3480,7 @@ const forms = {
       main.querySelector('#catalog-dialog [name="query"]'))?.focus();
   },
   'crew-create-save': (_, data) => saveCrew(data),
+  'crew-booking-save': saveCrewBooking,
   'plan-save': (key, d) => {
     const selected = planSelection(d.p + ':' + key);
     if (!selected) return;
